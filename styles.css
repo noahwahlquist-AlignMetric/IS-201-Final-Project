@@ -1,0 +1,44 @@
+.header{
+    text-align: center;
+    text-decoration: underline;
+    font-size: 84px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+.subheader{
+    text-align: left;
+    font-size: 60px;
+    font-family: 'Times New Roman', Times, serif;
+}
+body{
+    background-color:rgb(252, 234, 251);
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+.link{
+    color: blue;
+    text-decoration: underline;
+}
+
+.common{
+    font-family: 'Times New Roman', Times, serif;
+}
+.first-right-picture{
+    top: 540px;
+    right: 40px;
+    width: auto;  
+    bottom: auto;
+    position: absolute;
+}
+.second-right-picture{
+    top: 1700px;
+    right: 40px;
+    width: auto;  
+    bottom: auto;
+    position: absolute;
+}
+.center-block{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 1200px;
+}

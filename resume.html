@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noah Wahlquist - Professional Resume</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* Navy Blue */
+            --secondary-color: #34495e; /* Lighter Navy */
+            --accent-color: #3498db; /* Blue highlight */
+            --text-color: #333;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --border-color: #d1d1d1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #e0e0e0;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Layout Container */
+        .resume-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 1100px;
+        }
+
+        /* Left Sidebar */
+        aside {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px 20px;
+        }
+
+        .profile-img-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        aside h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin: 25px 0 15px;
+            letter-spacing: 1px;
+        }
+
+        aside ul {
+            list-style: none;
+        }
+
+        aside li {
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        aside .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            word-break: break-all;
+        }
+
+        aside .skill-tag {
+            background-color: var(--secondary-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        /* Right Content Area */
+        main {
+            padding: 40px;
+            background-color: var(--white);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            border-bottom: 2px solid #eee;
+            margin: 25px 0 15px;
+            padding-bottom: 5px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 20px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--secondary-color);
+        }
+
+        .company {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .job-details li {
+            margin-left: 18px;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .summary-text {
+            color: #444;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Buttons for Web View */
+        .action-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                padding: 20px;
+            }
+            main {
+                padding: 20px;
+            }
+            .job-header {
+                flex-direction: column;
+            }
+            .date {
+                text-align: left;
+                margin-bottom: 5px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact; 
+            }
+            .resume-container {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+                grid-template-columns: 280px 1fr; /* Maintain sidebar for print */
+            }
+            .action-buttons {
+                display: none;
+            }
+            aside {
+                background-color: #2c3e50 !important;
+                color: white !important;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- Sidebar -->
+        <aside>
+            <img src="images/Profile-Picture.jpg" alt="A Professional Headshot of Myself" width="100" height="150">
+            
+            <div class="contact-info">
+                <h2>Contact</h2>
+                <ul>
+                    <li>📞 (612) 442-8209</li>
+                    <li>📧 Noah.Wahlquist@gmail.com</li>
+                    <li>📍 Provo, UT | Woodbury, MN</li>
+                    <li>🔗 linkedin.com/in/noah-wahlquist</li>
+                </ul>
+            </div>
+
+            <h2>Technical Skills</h2>
+            <div class="skills-list">
+                <span class="skill-tag">Alteryx Designer Core</span>
+                <span class="skill-tag">Tableau</span>
+                <span class="skill-tag">SQL & Database Mgmt</span>
+                <span class="skill-tag">Excel (VBA & Advanced)</span>
+                <span class="skill-tag">PowerPoint Strategy</span>
+                <span class="skill-tag">CommunitySuite®</span>
+            </div>
+
+            <h2>Soft Skills</h2>
+            <ul>
+                <li>• Conflict Resolution</li>
+                <li>• Strategic Leadership</li>
+                <li>• Public Speaking</li>
+                <li>• Cross-functional Collaboration</li>
+                <li>• High-Pressure Decision Making</li>
+            </ul>
+
+            <h2>Certifications</h2>
+            <ul>
+                <li><strong>Alteryx Designer Core Certified</strong></li>
+                <li><strong>Business Analytics Certificate</strong><br>Inver Hills Community College</li>
+            </ul>
+
+            <h2>Languages</h2>
+            <ul>
+                <li>English (Native)</li>
+                <li>Spanish (Proficient)</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <header>
+                <h1>Noah Wahlquist</h1>
+                <p class="subtitle">Information Systems Student & Data Analyst</p>
+            </header>
+
+            <section class="summary">
+                <h3 class="section-title">Professional Summary</h3>
+                <p class="summary-text">
+                    A high-achieving, analytically driven individual pursuing a Bachelor of Science in Information Systems. At 18 years old, I have already secured an Alteryx Core Certification and earned dual Associate’s degrees in Mathematics and Economics with Summa Cum Laude honors. I combine a robust data-centric skillset—including SQL, Tableau, and Excel VBA—with significant leadership experience in civic engagement and nonprofit governance. I am dedicated to leveraging technical aptitude and emotional intelligence to drive operational efficiency and ethical accountability in professional environments.
+                </p>
+            </section>
+
+            <section class="experience">
+                <h3 class="section-title">Experience</h3>
+
+                <!-- BYU Civic Role -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Civic Engagement Ambassador</div>
+                            <div class="company">BYU Office of Civic Engagement - Provo, UT</div>
+                        </div>
+                        <div class="date">Dec 2025 – Present</div>
+                    </div>
+                    <ul class="job-details">
+                        <li>Leverage background in community organization to foster student involvement in civic duties and public service.</li>
+                        <li>Utilize event coordination and public speaking skills to bridge university resources with local community needs.</li>
+                        <li>Facilitate workshops and outreach programs, demonstrating strong leadership and the ability to motivate peers.</li>
+                    </ul>
+                </div>
+
+                <!-- Board of Directors -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Board of Directors (Volunteer)</div>
+                            <div class="company">Woodbury Community Foundation - Woodbury, MN</div>
+                        </div>
+                        <div class="date">July 2023 – July 2025</div>
+                    </div>
+                    <ul class="job-details">
+                        <li>Managed sensitive donor data utilizing the internal CommunitySuite® Database to drive fundraising strategies.</li>
+                        <li>Contributed to Board governance through the ratification of policy, writing of bylaws, and review of quarterly financial statements.</li>
+                        <li>Coordinated large-scale community events including fundraisers and clothing drives while working remotely and independently.</li>
+                    </ul>
+                </div>
+
+                <!-- BYU Referee -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Soccer Referee</div>
+                            <div class="company">Brigham Young University - Provo, UT</div>
+                            <div class="company">Woodbury Athletic Association - Woodbury, MN</div>
+                        </div>
+                        <div class="date">Apr 2023 – Present</div>
+                    </div>
+                    <ul class="job-details">
+                        <li>Apply rapid critical thinking and decisive conflict management in high-pressure, real-time athletic environments.</li>
+                        <li>Communicate clearly and effectively with diverse groups including players, coaches, and spectators to de-escalate tension.</li>
+                        <li>Enforce regulations impartially to ensure safety and fairness, demonstrating composure and authority under scrutiny.</li>
+                    </ul>
+                </div>
+
+                <!-- JROTC -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Vice Corps Commander (Volunteer)</div>
+                            <div class="company">JROTC Unit MN-891 - Woodbury, MN</div>
+                        </div>
+                        <div class="date">Mar 2023 – Mar 2025</div>
+                    </div>
+                    <ul class="job-details">
+                        <li>Directed mission objectives for a program of 100 cadets, forging connections with local government and business leaders.</li>
+                        <li>Synthesized complex program data to prepare presentations for staff briefings to Federal Inspectors during annual evaluations.</li>
+                        <li>Implemented feedback loops from instructors and subordinates to improve unit efficiency and morale.</li>
+                    </ul>
+                </div>
+                
+                <!-- Election Judge -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Election Judge</div>
+                            <div class="company">Washington County Election Judges - Woodbury, MN</div>
+                        </div>
+                        <div class="date">Oct 2024 – Nov 2024</div>
+                    </div>
+                    <ul class="job-details">
+                        <li>Ensured technical consistency between different stations and software systems while adhering to strict legal protocols.</li>
+                        <li>Took accountability for ballot integrity and resolved conflicts at the precinct level using specialized training.</li>
+                    </ul>
+                </div>
+
+            </section>
+
+            <section class="education">
+                <h3 class="section-title">Education</h3>
+                
+                <div class="education-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">B.S. in Information Systems</div>
+                            <div class="company">Brigham Young University - Provo, UT</div>
+                        </div>
+                        <div class="date">Anticipated May 2027</div>
+                    </div>
+                    <ul class="job-details">
+                        <li><strong>Minors:</strong> Global and Community Impact, Civic Engagement Leadership, Mathematics</li>
+                    </ul>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">A.A. Mathematics & A.A. Economics (Transfer Pathways)</div>
+                            <div class="company">Inver Hills Community College - Inver Grove Heights, MN</div>
+                        </div>
+                        <div class="date">May 2025</div>
+                    </div>
+                    <ul class="job-details">
+                        <li><strong>Honors:</strong> Summa Cum Laude (Dean’s List 4 consecutive semesters)</li>
+                        <li><strong>Certification:</strong> Business Analytics Certificate</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Interactive Buttons -->
+    <div class="action-buttons">
+        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <script>
+        // Simple script to handle dynamic title update based on date if needed, 
+        // though strictly not necessary for a static resume.
+        // Adding a console log to demonstrate JS integration.
+        console.log("Resume Loaded for Noah Wahlquist");
+
+        // Optional: Interactive element to highlight skills when clicked (demonstrating JS)
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                alert('Detailed experience with ' + tag.innerText + ' is available upon request.');
+            });
+            tag.style.cursor = 'pointer';
+            tag.title = "Click for more info";
+        });
+    </script>
+</body>
+</html>

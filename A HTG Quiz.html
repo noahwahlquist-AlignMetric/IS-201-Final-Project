@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Heritage Comprehensive Quiz</title>
+    <!-- Import Google Fonts for a more polished look -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette: Modern Patriotic / Academic */
+            --primary: #1a3c5e;       /* Navy Blue */
+            --primary-light: #2c5d8a;
+            --accent: #c0392b;        /* Brick Red */
+            --bg-color: #f0f4f8;      /* Soft Blue-Grey */
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            
+            /* Feedback Colors */
+            --correct-bg: #d4edda;
+            --correct-border: #c3e6cb;
+            --correct-text: #155724;
+            
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #f5c6cb;
+            --incorrect-text: #721c24;
+
+            --font-head: 'Merriweather', serif;
+            --font-body: 'Roboto', sans-serif;
+            
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#dfe6e9 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden; /* Keeps content contained */
+        }
+
+        /* Decorative top bar */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .unit-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .unit-btn {
+            background: transparent;
+            border: 2px solid #e1e8ed;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-body);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .unit-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .unit-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 60, 94, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            background: #eef2f5;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 4px;
+        }
+        
+        /* Question Area */
+        .question-meta {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        /* Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e1e8ed;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 1.05rem;
+            color: var(--text-main);
+            position: relative;
+            line-height: 1.5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        /* Correct / Incorrect States */
+        .option-btn.correct {
+            border-color: var(--correct-border);
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            box-shadow: 0 0 0 1px var(--correct-border);
+        }
+        
+        .option-btn.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--incorrect-border);
+            background-color: var(--incorrect-bg);
+            color: var(--incorrect-text);
+            opacity: 0.6;
+        }
+
+        /* Feedback Section */
+        .feedback {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8faff;
+            border-left: 6px solid var(--primary);
+            border-radius: 6px;
+            display: none;
+            animation: slideUp 0.4s ease-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback-title {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: block;
+            color: var(--primary);
+        }
+
+        .feedback-text {
+            line-height: 1.7;
+            margin: 0;
+            color: #4a4a4a;
+        }
+
+        /* Footer Controls */
+        .controls {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-next {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 60, 94, 0.2);
+        }
+        
+        .btn-next:hover:not(:disabled) {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 60, 94, 0.3);
+        }
+
+        .btn-prev {
+            background-color: white;
+            color: var(--text-light);
+            border: 2px solid #e1e8ed;
+        }
+        
+        .btn-prev:hover:not(:disabled) {
+            border-color: var(--text-light);
+            color: var(--text-main);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Modal & Confetti Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 60, 94, 0.7); /* Dark semi-transparent blue */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0.8) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-title {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+        }
+
+        .modal-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 15px 0;
+            display: block;
+        }
+
+        .modal-text {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(26, 60, 94, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Confetti Particles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            pointer-events: none;
+            z-index: 1001; /* Above modal */
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            .question-text { font-size: 1.2rem; }
+            .unit-btn { padding: 8px 16px; font-size: 0.9rem; margin-bottom: 5px;}
+            h1 { font-size: 1.6rem; }
+            .modal-content { padding: 30px 20px; }
+            .modal-score { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>American Heritage Quiz</h1>
+        <div class="unit-nav" id="unitNav">
+            <button class="unit-btn active" onclick="loadUnit(1)">Unit 1: Constitutional Thought</button>
+            <button class="unit-btn" onclick="loadUnit(2)">Unit 2: Principles & History</button>
+            <button class="unit-btn" onclick="loadUnit(3)">Unit 3: Comprehensive</button>
+        </div>
+    </header>
+
+    <div class="progress-wrapper">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="quizArea">
+        <div class="question-meta">
+            <span id="questionCount">Question 1 of 20</span>
+            <span class="score-badge" id="scoreDisplay">Score: 0</span>
+        </div>
+        
+        <div class="question-text" id="questionText">
+            <!-- Question text loads here -->
+        </div>
+
+        <div class="options-grid" id="optionsContainer">
+            <!-- Options load here -->
+        </div>
+
+        <div class="feedback" id="feedbackContainer">
+            <span class="feedback-title" id="feedbackTitle">Explanation</span>
+            <p class="feedback-text" id="feedbackText"></p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-prev" id="prevBtn" onclick="changeQuestion(-1)">← Previous</button>
+            <button class="btn btn-next" id="nextBtn" onclick="changeQuestion(1)">Next Question →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div class="modal-overlay" id="resultModal">
+    <div class="modal-content">
+        <h2 class="modal-title" id="modalTitle">Unit Complete!</h2>
+        <div class="modal-score" id="finalScore">18/20</div>
+        <p class="modal-text" id="modalMessage">Great job mastering American Heritage!</p>
+        <button class="modal-btn" onclick="closeModal()">Review Answers</button>
+        <button class="modal-btn" style="background-color: white; color: var(--text-light); border: 2px solid #eee; margin-top: 10px;" onclick="resetUnit()">Restart Unit</button>
+    </div>
+</div>
+
+<script>
+// --- Data Source ---
+// Answer Indices: A=0, B=1, C=2, D=3, E=4
+
+const quizData = {
+    unit1: [
+        { 
+          q: "Alexander Hamilton (Federalist Party) and Thomas Jefferson (Republican Party) held contrasting views on how to interpret the Constitution. How did these opposing philosophies translate into their preferred scope of federal government action?", 
+          options: [
+            "Jefferson advocated for broad construction to ensure the necessary agility for a young nation, while Hamilton insisted on narrow construction to prevent legislative tyranny.",
+            "Hamilton championed a broad construction, arguing that implied powers were necessary for Congress to achieve legitimate national ends, whereas Jefferson insisted on narrow construction, believing that adherence to the strictly worded text was the only way to limit dangerous federal power.",
+            "Both men agreed on broad construction, but Hamilton prioritized executive power while Jefferson prioritized judicial restraint.",
+            "Jefferson believed that the “necessary and proper” clause limited Congress only when laws infringed upon the sovereignty of the states, while Hamilton argued this clause should strictly enumerate all federal powers.",
+            "Hamilton’s adherence to Legal Framework constitutionalism limited him to policy that could withstand judicial scrutiny, whereas Jefferson’s Political Framework allowed for legislative flexibility."
+          ], 
+          a: 1, 
+          expl: "Hamilton favored a broad interpretation of federal power, especially through implied powers (like the Necessary and Proper Clause, key to his financial plans). Jefferson favored narrow construction, arguing that government powers must be strictly limited by the text to preserve liberty and prevent encroachment." 
+        },
+        { 
+          q: "James Madison, in Federalist 51, outlines 'auxiliary precautions' like checks and balances, noting that if men were angels, such controls would be unnecessary. Which of the following scenarios best exemplifies Madison's principle of making 'ambition counteract ambition'?", 
+          options: [
+            "The House of Representatives voting to impeach an executive officer for misconduct, demonstrating legislative predominance over the executive.",
+            "The Supreme Court ruling a federal law unconstitutional, appealing to the Constitution as a paramount legal framework unchangeable by ordinary legislative means.",
+            "The President issuing a pardon for a federal offense, illustrating the independence of the executive power from legislative control.",
+            "The Senate withholding its consent to confirm a presidential judicial nominee, forcing the President to choose a more moderate candidate that satisfies the legislative branch.",
+            "Congress exercising its enumerated power to lay and collect taxes, thereby asserting financial independence from the states."
+          ], 
+          a: 3, 
+          expl: "Madison's concept of making 'ambition counteract ambition' is the essence of checks and balances. The Senate's power to reject presidential appointments (advice and consent) is a mechanism where the ambition of the legislative branch checks the ambition of the executive branch, forcing cooperation or compromise on personnel." 
+        },
+        { 
+          q: "Anti-Federalists like Mercy Otis Warren, writing as 'A Columbian Patriot,' rejected James Madison's theory of the extended republic, arguing that central government authority would inevitably lead to an 'aristocratick tyranny' far removed from the people. What specific mechanism, central to Madison's defense in Federalist 10, was intended to address the Anti-Federalist concern that representatives would ignore the 'common good'?", 
+          options: [
+            "The filtering process of the Electoral College, designed to ensure only virtuous statesmen reached high office.",
+            "The division of sovereignty between federal and state governments, creating a 'double security' for the rights of the people.",
+            "The legislative predominance inherent in a republican structure, guaranteed to quickly respond to the popular will.",
+            "The multiplication of factions and interests over a wide geographic area, making it improbable for an unjust majority faction to form a tyrannical governing coalition.",
+            "The power of the Supreme Court to strike down unjust state laws, ensuring judicial accountability over legislative caprice."
+          ], 
+          a: 3, 
+          expl: "The core of Madison's Federalist 10 theory is that in a republic extended over a large territory, society would naturally be divided into a 'multiplicity of sects and interests'. This fragmentation makes it mathematically improbable for any single, powerful, and unjust faction to gain permanent control and oppress the minority." 
+        },
+        { 
+          q: "In the 1830s, President Andrew Jackson faced a Supreme Court decision (concerning Native American land rights) delivered by Chief Justice John Marshall, but Jackson refused to enforce it, asserting that the Executive had an independent duty to interpret the Constitution. Which of the following statements about the Judiciary's power in this era is most consistent with Alexander Hamilton’s argument in Federalist 78?", 
+          options: [
+            "The President's refusal was a necessary use of the veto power to protect the weaker executive branch from judicial encroachment.",
+            "The Judiciary, possessing 'neither force nor will, but merely judgment', was vulnerable because it ultimately depended on the executive arm for the efficacy of its judgments.",
+            "Marshall's decision was an appropriate exercise of 'implied powers' under the Necessary and Proper Clause, compelling the Executive to obey the supreme law of the land.",
+            "The incident demonstrates the judiciary's unfitness for judicial review, as judges are inherently biased due to their lifetime tenure and insulation from popular will.",
+            "The situation proved that Marshall, as the 'custodian of freedom,' failed to articulate the ruling using narrow, concrete language that the Executive could easily enforce."
+          ], 
+          a: 1, 
+          expl: "Hamilton asserted that the judiciary is the 'least dangerous' branch because it controls neither the 'sword' (Executive force) nor the 'purse' (Legislative funds). Therefore, Marshall's judicial rulings rely entirely on the Executive to enforce them, making the judicial branch susceptible to non-compliance by the President." 
+        },
+        { 
+          q: "Danielle Allen calls the Constitution a 'flawed genius' and argues that modern citizens 'own the version we live by today' due to its inherent mutability. How does the critique offered by Steven Levitsky and Daniel Ziblatt primarily differ from Allen's perspective on the document's defects?", 
+          options: [
+            "Allen focuses on the moral stain of the three-fifths clause, while Levitsky and Ziblatt focus on the failure of the Constitution to protect against factional violence.",
+            "Allen emphasizes the framework's adaptability and history of moral improvement, while Levitsky and Ziblatt argue that the Constitution is a 'democratic laggard' due to frozen, counter-majoritarian structures like the Electoral College and the malapportioned Senate, making it nearly impossible to reform.",
+            "Levitsky and Ziblatt praise the American system's checks and balances as a superior method for dealing with policy issues, whereas Allen views them as the source of modern gridlock.",
+            "Both agree the Constitution is too hard to amend, but Allen believes this difficulty is intentional to foster stability, while Levitsky and Ziblatt blame the framers' self-interest.",
+            "Allen believes the Constitution's flaws were resolved by the Second Founding, while Levitsky and Ziblatt argue that the Second Founding failed to dismantle the most egregiously undemocratic institutions."
+          ], 
+          a: 1, 
+          expl: "Levitsky and Ziblatt argue that the U.S. lags behind other democracies because its ancient counter-majoritarian structures (Senate malapportionment, Electoral College, filibuster) are nearly impossible to amend. Allen, conversely, emphasizes the Constitution's history of mutability and moral self-correction despite its flaws." 
+        },
+        { 
+          q: "Danielle Allen distinguishes the compromises made regarding slavery from those regarding religion in the Founding era. What was the core difference that rendered the slavery compromises ultimately lacking in 'moral legitimacy'?", 
+          options: [
+            "The religious compromises, led by James Madison, were narrow and precise, making them easier to enforce than the broad language used regarding slavery.",
+            "The religious compromises immediately prohibited state-sponsored churches, whereas the slavery compromises merely postponed the prohibition of the slave trade.",
+            "The compromises around religion secured specific rights guaranteed by the Declaration of Independence, while the compromises regarding slavery were merely politically expedient.",
+            "The compromises around religion took into account the perspectives of all those affected by embracing every religious point of view present, whereas the compromises concerning enslavement fundamentally failed to consider the perspective of the enslaved.",
+            "Slavery was seen by proponents like James Wilson and Benjamin Franklin as a 'positive good,' unlike the issue of established religion, which was universally rejected by the Founders."
+          ], 
+          a: 3, 
+          expl: "Allen explicitly states that the compromises around religion were legitimate because they considered the views of all affected parties (believers and nonbelievers alike), whereas the compromise on slavery deliberately disregarded the perspectives and inherent rights of the enslaved population." 
+        },
+        { 
+          q: "Alexander Hamilton, in Federalist 70, famously argued that 'Energy in the Executive is a leading character in the definition of good government'. Yuval Levin, in discussing the modern presidency, criticizes the executive’s tendency to become a 'chief policymaker'. How does Hamilton's original conception of executive 'Energy' primarily align with or diverge from Levin's preferred model of the presidency?", 
+          options: [
+            "Hamilton emphasized that executive energy should be deployed to veto legislation frequently, aligning with Levin's view that the President is the 'custodian of freedom'.",
+            "Both Hamilton and Levin stress the need for 'action, decision, secrecy, and dispatch', believing these virtues are best achieved when the executive is subject to congressional control.",
+            "Hamilton defined 'Energy' as the capacity for action and dispatch necessary for protection against foreign attacks and administering laws, whereas Levin argues the President's true constitutional role is one of steady administration and self-restrained enforcement rather than policy innovation.",
+            "Levin supports the modern view of the President as the central figure representing the national will, while Hamilton viewed the executive as merely an administrator subordinate to the legislative branch.",
+            "Hamilton believed the Executive should be vigorous only during wartime, whereas Levin argues that steady administration is crucial both in times of crisis and peace."
+          ], 
+          a: 2, 
+          expl: "Hamilton defined executive energy as the capacity for quick decision, stability, and action necessary for securing the community and executing laws. Levin argues that the President should focus on the steady administration of laws and respect institutional limits, criticizing the modern tendency for the President to become the legislative policy driver." 
+        },
+        { 
+          q: "Leading up to the Civil War, abolitionists William Lloyd Garrison and Frederick Douglass disagreed strongly on how to interpret the Constitution regarding slavery. What distinguishes Douglass's later conclusion about the document from Garrison's foundational critique?", 
+          options: [
+            "Garrison argued that the Fugitive Slave Clause proved the Constitution was a 'GLORIOUS LIBERTY DOCUMENT', while Douglass saw it as irredeemably corrupted.",
+            "Garrison believed the Three-fifths Compromise was merely a concession to Southern economic power, whereas Douglass argued it was morally indefensible.",
+            "Garrison viewed the Constitution as inherently pro-slavery—a 'covenant with death and an agreement with hell', necessitating disunion; Douglass later argued that the document was a 'GLORIOUS LIBERTY DOCUMENT' whose fundamental purposes and principles were hostile to slavery.",
+            "Douglass, unlike Garrison, accepted Chief Justice Taney’s Dred Scott ruling as a correct interpretation of the Founders’ intent, which spurred him toward political reform.",
+            "Both men believed that the Constitution was inherently neutral on slavery, but they disagreed on whether abolition should be incremental or immediate."
+          ], 
+          a: 2, 
+          expl: "Garrison viewed the Constitution's protections of slavery (Three-fifths, Fugitive Slave Clause) as proof that it was morally bankrupt. Douglass initially agreed but later argued that the Constitution's underlying principles of liberty and equality meant that it was fundamentally hostile to slavery and was, in fact, a 'GLORIOUS LIBERTY DOCUMENT'." 
+        },
+        { 
+          q: "The President appoints a new Attorney General who publicly states, echoing Andrew Jackson's view from the Bank Bill veto, that the Executive Branch has the independent constitutional authority to interpret the Constitution, even if it conflicts with a Supreme Court ruling on that topic. Which statement provides the most nuanced defense for the Supreme Court's claim to ultimate interpretive authority over the other branches, according to John Marshall and Alexander Hamilton?", 
+          options: [
+            "Hamilton argued that because the Executive holds the 'sword of the community,' it must have primary control over interpreting laws to ensure prompt execution.",
+            "Marshall argued that judges, due to their insulation from partisan politics (filters of consent) and lifetime tenure, are the only branch capable of reflecting the true will of the 'common man'.",
+            "Marshall, in Marbury v. Madison, asserted that it is 'emphatically the province and duty of the judicial department to say what the law is', because the Constitution is 'superior, paramount law' that must take precedence over ordinary legislative acts.",
+            "The Court's power rests solely on the Supremacy Clause (Article VI), which explicitly grants interpretive monopoly to the Judiciary.",
+            "The Court's interpretive power is limited only to instances where a law violates the 'manifest tenor' of the Constitution, which should discourage frequent interventions."
+          ], 
+          a: 2, 
+          expl: "Marshall, in asserting judicial review, claimed that the judiciary's institutional duty is to uphold the Constitution as the fundamental, supreme law. He reasoned that because judges apply laws to cases, they must necessarily interpret the supreme law first, legitimizing their role as the ultimate arbiter." 
+        },
+        { 
+          q: "James Madison shifted his stance from opposing a Bill of Rights to drafting one, advocating for narrowly constructed rights wherever possible, such as the Third Amendment concerning the quartering of soldiers. What was Madison's primary reason for preferring narrow, concrete language over broad, abstract language when listing rights?", 
+          options: [
+            "Narrow language appeals more effectively to popular sentiment and civic virtue, ensuring the rights become 'national sentiment'.",
+            "Broad, abstract rights like those articulated by Jefferson inevitably restrict future interpretation and thus limit moral progress.",
+            "Madison aimed to prevent Congress from using vague language to create a consolidated, unitary national government.",
+            "Narrow language allows the rights to be enforced in real-world situations, whereas broad claims derived from natural law provided merely a 'parchment barrier' against the majority.",
+            "Narrow rights are necessary to appease the Anti-Federalists who demanded explicit checks on the enumeration of federal powers."
+          ], 
+          a: 3, 
+          expl: "Madison feared that listing rights using broad, abstract language (like 'natural rights') provided only a 'parchment barrier' easily overrun by an oppressive majority. He preferred narrow, concrete civil rights because they were derived from English common law and were highly precise, making them easier to enforce and apply consistently in court." 
+        },
+        { 
+          q: "The protections established by the Bill of Rights (First Founding) and the Reconstruction Amendments (Second Founding) fundamentally differ in their relationship to government power. What is the most significant contrast in how these two sets of amendments approach the balance between state and federal authority?", 
+          options: [
+            "The Bill of Rights established the principle of judicial review, while the Reconstruction Amendments mandated direct election of Senators.",
+            "The Bill of Rights primarily concerns restricting the power of the federal government ('Congress shall pass no laws...') in favor of states, while the Reconstruction Amendments fundamentally expanded the federal government’s authority to enforce rights and protect citizens against state misconduct.",
+            "The Bill of Rights protected natural rights, whereas the Reconstruction Amendments primarily addressed political and civil rights, ignoring social rights.",
+            "Both sets of amendments were originally applied only to federal actions, but the Reconstruction Amendments were immediately rejected by Southern states.",
+            "The Bill of Rights resolved the issue of federalism by declaring federal law supreme, while the Reconstruction Amendments reintroduced the concept of shared sovereignty."
+          ], 
+          a: 1, 
+          expl: "The Bill of Rights uses language primarily focused on what the federal government cannot do ('Congress shall pass no laws'). The Reconstruction Amendments, following the Civil War, fundamentally transformed federalism by granting Congress the power to enforce rights and protect individuals against state governments ('Congress shall have the power to enforce this article...')." 
+        },
+        { 
+          q: "The sources argue that the conflict over slavery resulted in a 'constitutional failure' because James Madison's theory of the extended republic did not apply effectively. What specific development nullified the intended stabilizing effect of the extended republic?", 
+          options: [
+            "The expansion of suffrage to all white males, increasing the power of the less virtuous masses.",
+            "The rise of judicial review, which allowed unelected judges to usurp legislative power and inflame regional issues (e.g., Dred Scott).",
+            "The fact that the primary political division coalesced around regional, sectional interests (North vs. South) centered on slavery, creating large, powerful, and permanent factions that overcame the extended republic's ability to promote cooperation.",
+            "The increasing concentration of benefits and diffuse costs, which allowed local interests to frustrate the common good.",
+            "The growth of political parties, which Washington warned would divide the nation along partisan lines."
+          ], 
+          a: 2, 
+          expl: "Madison's theory assumed factional diversity diffused geographically. However, the issue of slavery regionalized politics, creating powerful sectional factions (North vs. South) that blocked compromise and cooperation, leading to gridlock and war." 
+        },
+        { 
+          q: "Steven Levitsky and Daniel Ziblatt highlight that the U.S. Constitution is uniquely difficult to amend compared to other democracies, such as Norway, which has amended its constitution over 300 times. According to the sources, what institutional requirement makes the American amendment process arguably the most arduous globally?", 
+          options: [
+            "The need for a unanimous vote by the Senate to end a filibuster against a proposed amendment.",
+            "The requirement that proposed amendments must be ratified by three-quarters of the state legislatures (or conventions), a state-level barrier absent in many other democracies.",
+            "The necessity for the Supreme Court to approve any constitutional amendment before it is sent to the states for ratification.",
+            "The requirement that two-thirds of the populace must approve an amendment in a national referendum.",
+            "The rule that amendments can only address procedural mechanisms and cannot touch on fundamental rights already enumerated in the Bill of Rights."
+          ], 
+          a: 1, 
+          expl: "While many democracies require supermajorities, Levitsky and Ziblatt point out that the U.S. Constitution is uniquely difficult to change largely because amendments require ratification by a three-quarters majority of the states, giving enormous veto power to small minorities across state lines." 
+        },
+        { 
+          q: "A contemporary President significantly expands the use of executive orders, effectively bypassing Congress to enact major economic policies, and relies heavily on unelected administrative agencies (the Administrative State) to issue rules that function as law. Yuval Levin would most likely interpret this concentration of executive policy-making power as:", 
+          options: [
+            "A legitimate use of the 'energy' in the Executive, as prescribed by Hamilton, necessary to overcome congressional gridlock.",
+            "An inevitable evolution proving that Hamilton's original conception of executive power was too weak to handle modern crises.",
+            "A proper reflection of the President as the singular figure representing the popular national will, aligning with the model desired by Woodrow Wilson.",
+            "A 'constitutional dereliction' and usurpation of legislative authority, confusing the steady administrative duties of the executive with Congress's lawmaking role and thereby undermining the separation of powers.",
+            "A necessary function of the Electoral College, which was designed to allow the President to act independently of Congress to achieve consensus policy goals."
+          ], 
+          a: 3, 
+          expl: "Levin views the modern administrative state, relying on executive fiat and agency rulemaking, as a severe deformation of the Constitution. He argues this confuses the roles of the three branches and allows the executive to usurp legislative functions, violating the institutional framework designed to require collective action and deliberation through Congress." 
+        },
+        { 
+          q: "Which of the following best reflects Alexander Hamilton's rationale for designing the Electoral College in Federalist 68, emphasizing filters of consent and deliberation?", 
+          options: [
+            "To ensure that the winning candidate was always the recipient of the national popular vote, thus upholding the democratic principle of majority rule.",
+            "To empower the House of Representatives, which represents the people, by guaranteeing that they would decide the election if the Electors failed to reach a majority.",
+            "To create a body of 'men most capable of analyzing the qualities adapted to the station', acting under circumstances favorable to 'deliberation' to select a person of 'good character and qualifications'.",
+            "To compensate the Southern states for their lack of full representation under the Three-fifths Compromise by granting them extra votes regardless of population.",
+            "To prevent the rise of political parties, as they assumed that parties would be unable to coordinate across the different state selection processes."
+          ], 
+          a: 2, 
+          expl: "Hamilton's primary goal was to ensure the selection process filtered popular passions, placing the choice in the hands of a temporary, informed body of 'men most capable of analyzing the qualities adapted to the station'. The design prioritized selection by wise deliberation over pure democracy." 
+        },
+        { 
+          q: "Chief Justice Roger B. Taney's decision in Dred Scott v. Sanford effectively protected slavery nationwide by asserting that Congress lacked the power to limit it because enslaved people were property protected by the Fifth Amendment. How did Taney's legal defense of property rights in slavery fundamentally contrast with Abraham Lincoln’s argument regarding the institution?", 
+          options: [
+            "Taney claimed that free Blacks were still citizens, while Lincoln argued they were not entitled to political rights.",
+            "Taney supported Stephen Douglas's doctrine of Popular Sovereignty, whereas Lincoln believed slavery should be banned outright everywhere.",
+            "Taney relied on a racialized reading of American history to assert that Black people were never intended to be citizens; Lincoln argued that despite contemporary inequalities, Black people, as human beings, were entitled to the Declaration's fundamental rights of life and liberty, making slavery an immoral usurpation.",
+            "Lincoln argued that the Constitution explicitly condemned slavery, whereas Taney held that the Constitution was entirely neutral.",
+            "Taney interpreted the Enumerated Powers narrowly to limit federal action on slavery, while Lincoln argued for a broad construction of the Commerce Clause to regulate it."
+          ], 
+          a: 2, 
+          expl: "Taney used a dubious reading of history to claim that Black people were never intended to be part of the political community, even if free. Lincoln refuted the idea that popular sovereignty could decide the morality of slavery, arguing that the Declaration's promise of life and liberty applied to all men, making slavery inherently wrong." 
+        },
+        { 
+          q: "In the Gettysburg Address, Abraham Lincoln deliberately bypassed the Constitution and centered the nation's origin in the Declaration of Independence. What was the primary political goal of this rhetorical move in relation to the Civil War's purpose?", 
+          options: [
+            "To satisfy abolitionists by retroactively declaring the Constitution, written in 1787, null and void.",
+            "To appeal to foreign powers by demonstrating that the Union was fighting for territorial expansion rather than abolition.",
+            "To formally reject James Madison’s doctrine of the extended republic and usher in a new era of small, localized governments.",
+            "To redefine the war's purpose by reframing the national identity and commitment away from the original constitutional compromises (which protected slavery and property) and toward the founding principles of 'Liberty' and 'Equality'.",
+            "To ensure the principle of states' rights remained paramount in the Reconstruction era, reversing the nationalist tendencies of the Federalist Party."
+          ], 
+          a: 3, 
+          expl: "By dating the nation's genesis to the Declaration of Independence ('Four score and seven years ago' = 1776) rather than the Constitution (1787), Lincoln placed Liberty and Equality above the original document's structural compromises and property protections, thereby redefining the war as a moral struggle for a 'new birth of freedom'." 
+        },
+        { 
+          q: "A central fear articulated by the Anti-Federalists during the ratification debates concerned the new Congress. What institutional mechanism did Anti-Federalists point to as evidence that the legislative branch would inevitably concentrate power and become tyrannical, despite the checks and balances?", 
+          options: [
+            "The indirect election of Senators via state legislatures, removing them too far from the popular will.",
+            "The use of bicameralism, which introduced unnecessary delays into the lawmaking process.",
+            "The Necessary and Proper Clause, which they feared offered a 'weasel clause' or virtually 'a blank check' for Congressional involvement beyond its enumerated limits.",
+            "The structure of the House of Representatives, which was intentionally designed to be hot-headed and impulsive.",
+            "The absence of judicial review, leaving Congress as the final interpreter of its own powers."
+          ], 
+          a: 2, 
+          expl: "Anti-Federalists feared that the Necessary and Proper Clause in Article I, Section 8, coupled with the Supremacy Clause, granted Congress virtually unlimited power to pass any law it deemed convenient, thereby concentrating power in the national legislature and leading to 'aristocratick tyranny'." 
+        },
+        { 
+          q: "James Madison’s contribution to the theory of republicanism diverged significantly from the traditional classical understanding, which held that republics must be small, virtuous, and homogeneous. Madison defined a republic in Federalist 39 as a government derived 'directly or indirectly from the great body of the people'. How did his later, more famous argument in Federalist 10 refine the purpose and mechanism of this republic?", 
+          options: [
+            "He argued that the republic should intentionally promote homogeneity by favoring 'yeoman farmers' to ensure shared virtue.",
+            "He asserted that a republic must rely solely on the wisdom and capacity of its elected representatives to suppress minority interests.",
+            "He demonstrated that a large, extended territory was necessary to fragment society into a multiplicity of competing interests (factions), thereby protecting the rights of the minority from an unjust majority.",
+            "He insisted that the purpose of the republic was purely utilitarian, maximizing collective welfare without regard for individual natural rights.",
+            "He claimed that republican institutions could only function if sovereignty was permanently retained by the individual states, resisting national consolidation."
+          ], 
+          a: 2, 
+          expl: "Madison refined the concept of republicanism by arguing that in a large, extended territory, the sheer multiplicity of factions and interests would make it incredibly difficult for any single group to unite and dominate, thus protecting minority rights through sheer political pluralism." 
+        },
+        { 
+          q: "The sources detail the shift toward democratization in the 19th and 20th centuries, often involving the removal of 'filters of consent' (e.g., the 17th Amendment mandating direct election of Senators). Based on the competing ideologies, which comparison accurately reflects an inherent tension between the Founding generation's philosophy and the process of democratization?", 
+          options: [
+            "Madison believed that frequent elections guaranteed the election of the 'wise and virtuous', while Anti-Federalists warned that increasing suffrage would lead to anarchy.",
+            "The democratization movement emphasized John Locke's view that sovereignty resides in the states, while the Founders insisted on a national identity.",
+            "John Adams worried that defining suffrage as a natural right would necessitate granting voting privileges to all, including women and propertyless men, thereby sacrificing the civic virtue and stability prioritized by classical republicanism.",
+            "Andrew Jackson successfully used filters of consent to ensure that only elite gentlemen were rewarded with positions in government, aligning with Hamiltonian ideology.",
+            "The democratization movement was strictly a Northern phenomenon, rooted in abolitionist demands to eliminate all racial restrictions on voting, while the South opposed it on federalist grounds."
+          ], 
+          a: 2, 
+          expl: "John Adams opposed expanding suffrage to non-property owners and women, specifically arguing that defining voting as a 'natural right' would be dangerous and chaotic, threatening the republican idea that government should be run by the most virtuous male community leaders. The democratization movement later asserted that consent requires universal inclusion." 
+        }
+    ],
+    unit2: [
+        { 
+          q: "Which key difference distinguishes John Locke’s view of the formation of legitimate government from Thomas Hobbes’s view, concerning the necessity of rights protection?", 
+          options: [
+            "Hobbes argued that individuals sacrifice all rights to an absolute sovereign solely for the sake of escaping anarchy, while Locke maintained that the sole purpose of the government is the protection of inherent, pre-existing natural rights.",
+            "Locke believed that human beings in the state of nature were necessarily locked in a 'war of all against all,' necessitating immediate submission to an undivided sovereign power, unlike Hobbes.",
+            "Hobbes founded his political philosophy on the concept of natural law discovered through reason, leading to the idea that government must promote virtue, whereas Locke focused only on self-interest.",
+            "Locke determined that legitimate power must originate from a religious divine mandate, while Hobbes insisted that the ruler must be secular and chosen by merit, not heritage.",
+            "Both philosophers agreed that the sovereign was established primarily to maximize the collective utility of the populace, but they disagreed on whether a king or a legislature was better suited for this utilitarian task."
+          ], 
+          a: 0, 
+          expl: "Hobbes believed the state was necessary for bare survival, requiring total submission. Locke, conversely, argued government was created via social contract exclusively to preserve the natural rights (life, liberty, property) that individuals already possessed." 
+        },
+        { 
+          q: "According to Thomas Paine in Common Sense, the 'origin and design' of government is most fundamentally rooted in what twin concepts?", 
+          options: [
+            "The divine right of kings and the maintenance of hereditary succession.",
+            "The preservation of property and the accumulation of national wealth (mercantilism).",
+            "The inability of moral virtue to govern the world, necessitating the government's role in providing freedom and security.",
+            "The establishment of a unified religious covenant community and the enforcement of the 'Christian Calling.'",
+            "The maximization of societal happiness and the development of high-road competition for economic dignity."
+          ], 
+          a: 2, 
+          expl: "Paine explicitly stated that government 'is a mode rendered necessary by the inability of moral virtue to govern the world' and its 'design and end... viz. Freedom and security'." 
+        },
+        { 
+          q: "John Winthrop's concept of 'Civil Liberty' fundamentally restricted 'Natural Liberty' by defining freedom as:", 
+          options: [
+            "The capacity of an individual to pursue private interests and accumulate property free from government interference, reflecting modern liberal values.",
+            "A temporary privilege granted by the magistrate only to those citizens who demonstrated adherence to predestination through prosperity and frugality.",
+            "The ability of the individual to participate actively and directly in self-government and communal political decision-making, in the Greek tradition.",
+            "The liberty to do only that which is 'good, just, and honest,' requiring submission to authority and adherence to the covenant community.",
+            "A universal principle granted by nature and discoverable through reason, which explicitly prohibits the state from enforcing any specific religious or moral code."
+          ], 
+          a: 3, 
+          expl: "Winthrop contrasted 'Natural Liberty' (freedom to do evil as well as good) with 'Civil Liberty' (the freedom to pursue only that which is 'good, just, and honest') maintained through subjection to authority under a covenant with God." 
+        },
+        { 
+          q: "Gene Sperling's argument in 'Punching Steph Curry' posits that the policy debates regarding market structure should center on which of the following concerns?", 
+          options: [
+            "Determining whether market competition exists in an unregulated natural state or if policy necessarily shapes its outcomes.",
+            "Calculating the precise equilibrium point where demand and supply intersect to maximize consumer efficiency and welfare.",
+            "Ensuring that regulations minimize opportunity cost to domestic producers when engaging in international trade based on comparative advantage.",
+            "Guaranteeing that the invisible hand operates without interference from price signals caused by government collusion or monopoly power.",
+            "Establishing clear rules so that market competition rewards performance aligned with societal values, thereby preventing a 'race to the bottom' that punishes virtuous behavior."
+          ], 
+          a: 4, 
+          expl: "Sperling argues that competition is always structured by rules, and society must ensure that these rules promote virtuous behavior (like economic dignity) rather than enabling a 'race to the bottom' that punishes companies competing on a higher ground." 
+        },
+        { 
+          q: "Which concept, emphasized by James Madison in his 'Vices of the Political System of the United States,' served as the primary justification for replacing the Articles of Confederation with a strong national government?", 
+          options: [
+            "The necessity of adopting a bicameral legislature to balance the power between the executive and judicial branches.",
+            "The persistent tyranny of the executive branch (the King of England) over the newly formed state legislatures.",
+            "The fact that the injustice of state laws questioned the fundamental republican principle that the majority are the safest guardians of public and private rights.",
+            "The lack of a uniform national currency, which was the fundamental source of economic dislocation and inflation after the Revolution.",
+            "The failure of the existing government to adhere to the principle of due process, leading to the imprisonment of Shays's Rebellion participants without trial."
+          ], 
+          a: 2, 
+          expl: "Madison's memo, 'Vices of the Political System of the United States,' argued that the 'injustice of the laws of States' brought into question the foundational principle of republican government, necessitating a stronger national structure." 
+        },
+        { 
+          q: "According to Aristotle’s philosophy of politics, what is the telos (purpose or end) of the political association (the polis)?", 
+          options: [
+            "To maximize individual happiness by securing wealth and property against private and public coercion.",
+            "To create the necessary conditions for virtue to thrive by encouraging goodness, forming good citizens, and developing good character.",
+            "To protect individuals' natural liberty, allowing them to pursue self-interest and choose their own definitions of the 'good.'",
+            "To establish a system of perfect justice grounded in divine right, thus preventing the constant cycle of revolution and anarchy.",
+            "To create a large, commercially focused society where economic interdependence ensures stability and prevents regional factions from dominating policy."
+          ], 
+          a: 1, 
+          expl: "Aristotle's goal for the polis (community) was not utility or prosperity alone, but to encourage virtue and create the conditions necessary for humans to realize their virtuous nature (the telos)." 
+        },
+        { 
+          q: "In the context of the Human Predicament Cycle, the term 'Sovereignty' poses a perpetual danger because:", 
+          options: [
+            "Sovereignty relies entirely on the temporary legitimacy provided by political entrepreneurs, making its maintenance inherently fragile.",
+            "The authority necessary for government to enforce order is precisely what risks being abused and transforming into tyranny.",
+            "The division of sovereignty among competing groups inevitably leads to civil war and mass disorder (anarchy).",
+            "The power is inherently transferred from God to the state, making it immune to checks and balances derived from the consent of the governed.",
+            "It demands strict adherence to popular will and majority rule, inevitably leading to the oppression of minorities."
+          ], 
+          a: 1, 
+          expl: "Sovereignty is the ultimate political power necessary to govern society, yet this very power constantly imperils peace because government officials are prone to abuse it and lapse into tyranny." 
+        },
+        { 
+          q: "The fundamental conflict underlying the need for the Great Compromise during the Constitutional Convention primarily concerned which tension in the new government's structure?", 
+          options: [
+            "Whether the Executive Branch should be perpetual (like a monarchy) or subject to annual elections (like a prime minister).",
+            "How to reconcile James Madison's principle of representation based on population with the smaller states' insistence on maintaining state equality and sovereignty.",
+            "Balancing the need for a national judiciary with the states' desire to maintain independent court systems to handle local disputes.",
+            "Addressing the North's moral objections to slavery while satisfying the South's financial demands for continued importation of enslaved people.",
+            "Resolving the immediate debt crisis under the Articles of Confederation by establishing a uniform national tax system enforceable directly on the states."
+          ], 
+          a: 1, 
+          expl: "The Great Compromise (or Connecticut Compromise) resolved the impasse between large states (proportional representation based on population, Virginia Plan) and small states (equal representation regardless of size, New Jersey Plan)." 
+        },
+        { 
+          q: "Adam Smith's revolutionary break from Mercantilist economic thought hinged on redefining a nation's true wealth as:", 
+          options: [
+            "The accumulation of gold and silver stockpiles within the national treasury, ensuring the military strength of the monarch.",
+            "The efficient use of colonial resources and subsidized domestic manufacturing to achieve a continuously positive balance of trade.",
+            "The yearly total of goods and services produced and consumed by the people (per capita income), signifying consumer sovereignty.",
+            "The maintenance of an absolute rule of law, ensuring that no collusion or monopoly could distort fair market prices.",
+            "The collective capacity of citizens to fulfill their Christian Calling through diligent labor and frugality, promoting moral virtues."
+          ], 
+          a: 2, 
+          expl: "Smith broke from Mercantilism (wealth = gold/silver) by defining national wealth as what a nation produces and consumes in a year (per capita income), prioritizing the welfare and happiness of the ordinary people (consumer sovereignty)." 
+        },
+        { 
+          q: "In considering the inherent moral limits of markets, Michael Sandel argues that market exchange is potentially unethical because it risks corrupting 'higher goods,' such as the fairness of education, by introducing which principle?", 
+          options: [
+            "The principle of equal opportunity, which guarantees access regardless of prior circumstance.",
+            "A focus on utility maximization that inevitably replaces moral duties with rational self-interest.",
+            "Allocation based on the ability to pay, which undermines justice and degrades the intrinsic value of the activity.",
+            "The lack of collective political consensus needed to legislate economic dignity and prevent a race to the bottom.",
+            "The fundamental illegitimacy of any government attempting to provide public goods beyond a minimal state."
+          ], 
+          a: 2, 
+          expl: "Sandel argues that market allocation based on ability to pay compromises fairness and that converting 'higher goods' into commodities corrupts or degrades their intrinsic value." 
+        },
+        { 
+          q: "The core structural distinction between the goals of the corporate colony established in Jamestown and the covenant community established by the Puritans in Massachusetts Bay lies in their primary motivation for collective action:", 
+          options: [
+            "Jamestown sought to establish a religious model ('city upon a hill') guided by Calvinist predestination, while Massachusetts Bay was strictly concerned with resource extraction and corporate profit.",
+            "Jamestown focused on rescuing England's undesirable population from idleness and crime through economic profit, while the Puritans sought a place to live according to a shared religious covenant and moral self-governance.",
+            "Jamestown operated under a written social contract (Mayflower Compact) that prioritized democratic self-rule, whereas Massachusetts Bay governance was dictated solely by the King's royal charter.",
+            "The Puritans emphasized Natural Liberty—the freedom to do good or evil—while Jamestown prioritized Civil Liberty under strict legal control imposed by London.",
+            "Jamestown’s success depended solely on indentured servitude, whereas the Puritan economy was built entirely on race-based chattel slavery from the onset."
+          ], 
+          a: 1, 
+          expl: "Jamestown was a corporate venture focused on profits, gold, and ridding England of its underclass. New England Pilgrims/Puritans sought covenant communities centered on living according to divine plan and religious dictates." 
+        },
+        { 
+          q: "David Hume's famous 'marsh example' illustrating the collective action problem specifically highlighted which difficulty faced by groups attempting voluntary cooperation?", 
+          options: [
+            "The inherent moral depravity of humans (as argued by Hobbes), leading to a war of all against all whenever cooperation is attempted.",
+            "The temptation of individuals to 'free ride' by enjoying the benefits of a collective project without bearing the costs of labor.",
+            "The constant external threat of revolution and anarchy that dissolves small cooperative efforts before they can be completed.",
+            "The philosophical problem of reconciling self-interest with moral virtue, preventing individuals from trusting their neighbor's intentions.",
+            "The lack of external, centralized coercive authority needed to define property rights over the shared resource."
+          ], 
+          a: 1, 
+          expl: "The marsh drainage example illustrates the free-rider problem, where individuals may rationally choose to avoid the personal costs of cooperation in the hope that others will bear the burden, still enabling them to enjoy the benefit." 
+        },
+        { 
+          q: "Which action taken by the British prior to the American Revolution directly violated the Rule of Law principle of Due Process?", 
+          options: [
+            "Forcing the colonists to provide shelter and supplies for the British army (Quartering Act).",
+            "Passing the Tea Act to grant a monopoly to the British East India Company.",
+            "Levying internal taxes like the Stamp Act without colonial representation in Parliament.",
+            "Attempting to pass ex post facto laws punishing citizens for actions committed before a law was enacted.",
+            "Revoking the right to trial by jury for colonists accused of smuggling goods under the Townshend Acts."
+          ], 
+          a: 4, 
+          expl: "The British revoked the right of trial by jury for accused smugglers after the Townshend Acts, a direct denial of established and fair procedures guaranteed under the Due Process principle of the Rule of Law." 
+        },
+        { 
+          q: "Which principle of the Rule of Law states that legislation must apply to future actions and not retrospectively punish individuals for past actions?", 
+          options: [
+            "Generality",
+            "Publicity",
+            "Consent",
+            "Prospectivity",
+            "Due Process"
+          ], 
+          a: 3, 
+          expl: "Prospectivity requires that laws apply to future actions, ensuring individuals can decide in advance whether to obey the law; violations are known as ex post facto laws." 
+        },
+        { 
+          q: "The British concept of 'virtual representation' was seen as fundamentally illegitimate by the American colonists because it failed to satisfy which core democratic demand?", 
+          options: [
+            "The King's assertion of the divine right to rule, violating the principles of the Glorious Revolution.",
+            "The necessity of the sovereign government to achieve political stability and social order.",
+            "The requirement that laws derive their legitimacy from the direct consent of the governed subject to those laws.",
+            "The demand that all laws must be enforced impartially without regard to class or status.",
+            "Adam Smith's premise that taxation fundamentally hinders the process of free exchange and efficiency in a market economy."
+          ], 
+          a: 2, 
+          expl: "Virtual representation implied that Parliament accounted for all imperial interests, but colonists argued that legitimate power derives from the consent of the governed, which required actual representation (Consent is a principle of the Rule of Law)." 
+        },
+        { 
+          q: "Dallin H. Oaks's approach to negotiating conflicts between religious freedom and nondiscrimination laws emphasizes that parties must:", 
+          options: [
+            "Recognize that religious freedom is an absolute First Amendment right that automatically trumps any new secular nondiscrimination laws.",
+            "Seek total dominance for their own position and avoid compromise, relying on the judiciary to make definitive, winner-take-all rulings.",
+            "Accept the reality of pluralism, work through mutual respect and good faith negotiations, and acknowledge the validity of existing laws.",
+            "Insist that civic responsibility means abandoning core religious principles when they conflict with secular laws instituted by Caesar.",
+            "Eliminate the 'culture of contempt' by secularizing their respective political arguments so that no moral or faith-based claims are brought into the public square."
+          ], 
+          a: 2, 
+          expl: "Oaks urges mutual respect, negotiation, and accommodation between advocates, avoiding a 'culture of contempt,' and balancing the laws of God and the laws of the land ('render unto Caesar') to achieve fairness for all." 
+        },
+        { 
+          q: "John Rawls's philosophical thought experiment, the 'veil of ignorance,' is designed primarily to ensure that participants designing a just society prioritize which ideal?", 
+          options: [
+            "The efficiency and long-term prosperity that comes from establishing free market competition and specialization.",
+            "The need for a system of monarchy, or a sovereign executive, capable of enforcing stability and preventing anarchy.",
+            "The creation of unbiased foundational principles by blinding the framers to their own future social status, wealth, or group characteristics.",
+            "The enforcement of civic virtue and moral habits necessary to achieve the Greek concept of eudemonia (human flourishing).",
+            "The principle of strict utilitarian calculation to ensure that all policies yield the greatest happiness for the greatest number, regardless of individual rights."
+          ], 
+          a: 2, 
+          expl: "The 'veil of ignorance' is designed to eliminate bias by forcing social planners to choose principles for society without knowing their own characteristics (race, wealth, gender, etc.) within that society." 
+        },
+        { 
+          q: "Which concept best captures the economic and moral ideology of the Puritan leaders in New England, linking their religious commitments directly to their daily industry and prosperity?", 
+          options: [
+            "Mercantilism, emphasizing the accumulation of gold for the mother country.",
+            "The Social Contract, emphasizing the right to revolt against unjust authority.",
+            "The Christian Calling, emphasizing that diligence and frugality in worldly work were signs of God’s approval for the Elect.",
+            "Natural Liberty, emphasizing the individual's inherent right to do as they please, good or evil.",
+            "Utilitarianism, emphasizing maximizing the collective welfare and happiness of the community."
+          ], 
+          a: 2, 
+          expl: "The Puritan belief in the Christian Calling asserted that people served God through daily work, where industry and frugality indicated God’s pleasure (prosperity) for the chosen Elect." 
+        },
+        { 
+          q: "The banishment of Roger Williams from the Massachusetts Bay Colony demonstrated which inherent flaw in the Puritan model of the Good Society?", 
+          options: [
+            "The inevitable collapse of the covenant community due to internal conflicts over land ownership.",
+            "The necessity of adopting the Lockean philosophy of natural rights to protect life, liberty, and property.",
+            "The inherent tension between maintaining a narrowly defined religious covenant community and upholding broad religious toleration.",
+            "The failure of predestination theology to motivate individuals toward hard work and economic success.",
+            "The corruption of political leaders who usurped power from the people, resulting in a slide toward tyranny."
+          ], 
+          a: 2, 
+          expl: "Williams, expelled for spreading 'new and dangerous opinions,' advocated for widespread religious freedoms, demonstrating that the Massachusetts Bay Puritans, led by figures like Winthrop, maintained a narrow idea of what could be tolerated within their mandatory religious covenant." 
+        },
+        { 
+          q: "According to the sources, the phrase 'We the People of the United States' (Preamble) spoke most clearly to which revolutionary idea established by the Founding Generation?", 
+          options: [
+            "That America was committed to establishing a theocracy ruled by religious leaders.",
+            "That the country would be governed solely by a small aristocracy of the rich and wellborn.",
+            "That the states retained ultimate sovereignty and final authority over the federal government.",
+            "That ultimate political power, or sovereignty, resided not with a monarch or aristocracy, but with the governed collectively.",
+            "That the immediate political goal was to maximize prosperity through mercantilist economic policy."
+          ], 
+          a: 3, 
+          expl: "The phrase 'We the People' signals that Sovereignty—the ultimate political power in a community—no longer resides with a monarch or aristocracy, but with the people collectively, who are the governed." 
+        }
+    ],
+    unit3: [
+        { 
+          q: "Robert Green Ingersoll's advocacy during the Gilded Age most strongly suggests which fundamental shift in the source of legitimate governmental authority, contrasted with the centuries preceding the American Founding?", 
+          options: [
+            "A move from authority based on inherited aristocracy to one based on meritocracy.",
+            "A shift from the king's arbitrary use of power to rule constrained by constitutional checks.",
+            "A declaration that government authority resides solely in the consent of the governed, displacing the divine right of kings and the religious basis of law.",
+            "A transition from a system of feudal obligations and alliances to one rooted purely in market economics.",
+            "A commitment to international human sympathy and brotherhood rather than provincial national patriotism."
+          ], 
+          a: 2, 
+          expl: "Ingersoll explicitly champions the Declaration's assertion that 'all governments derive their just powers from the consent of the governed,' directly contradicting the older political idea that kings ruled by the will of God." 
+        },
+        { 
+          q: "Which core principle of constitutional design, articulated in the founding era, would Robert Green Ingersoll utilize to argue against including an acknowledgment of God in the U.S. Constitution?", 
+          options: [
+            "The principle of enumeration, arguing that the federal government possesses only explicitly listed powers.",
+            "The necessity of force, positing that any provision of the Constitution must be enforceable by state power (army/navy), which a religious clause is not.",
+            "The federal structure, maintaining that such matters should be reserved to the individual states or the people, as per the Tenth Amendment.",
+            "The system of checks and balances, arguing that religion would inevitably lead to a supreme tribunal controlled by priests, disrupting separation of powers.",
+            "The need for general welfare, insisting that religious strife impedes prosperity and domestic tranquility."
+          ], 
+          a: 1, 
+          expl: "Ingersoll argues that a constitution is for the government of man in this world, and that behind every provision must stand the force of the nation (army and navy); therefore, a religious clause that cannot be enforced by state power should not be included." 
+        },
+        { 
+          q: "Progressivism fundamentally sought to counter private corporate power by expanding public power. Which of the following best captures the nuanced difference between Woodrow Wilson's 'New Freedom' and Theodore Roosevelt's 'New Nationalism' regarding the solution to concentrated private power?", 
+          options: [
+            "Wilson sought to achieve 'positive liberty' primarily through state-level legislation, while Roosevelt emphasized 'negative liberty' enforced by federal judicial action.",
+            "Wilson primarily sought to dismantle and regulate large concentrations of power (monopolies/trusts) to restore genuine competition, whereas Roosevelt viewed large institutions as inevitable and sought only to control them for the public good.",
+            "Wilson believed the problem stemmed solely from political machines and corruption, while Roosevelt insisted the economic structure was the main source of injustice.",
+            "Roosevelt advocated for policies that would promote economic mobility and meritocracy, while Wilson prioritized strict laissez-faire principles to ensure fair competition.",
+            "Wilson focused on establishing the Federal Reserve system, while Roosevelt concentrated on direct relief agencies like the Civilian Conservation Corps (CCC)."
+          ], 
+          a: 1, 
+          expl: "Wilson (New Freedom) sought to break up monopolies to restore competitive markets and limit corporate power. Roosevelt (New Nationalism) accepted large corporate structures but argued for vigorous governmental control and regulation of them to serve the public good." 
+        },
+        { 
+          q: "The concept of 'externalities' as a market weakness addresses which primary problem encountered during the industrial age, motivating Progressive reforms like pollution control and food safety laws?", 
+          options: [
+            "The inability of competitive markets to prevent monopolies from controlling prices and restricting output.",
+            "The lack of guaranteed economic opportunity or social safety nets for those marginalized by the shift away from agrarian life.",
+            "The tendency for transactions between two parties (buyer and seller) to impose uncompensated costs or bestow uncompensated benefits upon third parties.",
+            "The breakdown of voluntary exchanges due to asymmetric information, exemplified by contaminated products being sold unknowingly.",
+            "The inherent instability of the market cycle, leading to booms and costly recessions or depressions."
+          ], 
+          a: 2, 
+          expl: "Externalities are defined as costs or benefits external to the original two parties in an exchange. Pollution (factory smoke damaging local homes) is a negative externality, necessitating government action because the market ignores those third-party costs." 
+        },
+        { 
+          q: "Walter Rauschenbusch critiqued industrial capitalism by asserting that it exalts self-interest and treats workers merely as means to production. How does Rauschenbusch's view relate to the ideal, posited later in the curriculum, that economic inequality can be tolerated if the 'absolute improvement in material conditions... outweigh[s] individual disparities'?", 
+          options: [
+            "Rauschenbusch explicitly agreed with this utilitarian argument, acknowledging that widespread prosperity justifies the mistreatment of individual workers.",
+            "He would reject it, arguing that the problem is not merely material disparity but a moral crisis where political and social equality are endangered by actual economic inequality.",
+            "Rauschenbusch's critique focused purely on negative liberty, thus he would be unconcerned with market outcomes as long as government interference was minimized.",
+            "He believed that economic inequality could be resolved through individual moral awakening and religious adherence, not governmental intervention.",
+            "His arguments were based on political corruption, sharing common ground with Lincoln Steffens, and had little bearing on economic theory."
+          ], 
+          a: 1, 
+          expl: "Rauschenbusch argues that capitalism 'exalts selfishness' and that actual inequality endangers the 'sense of equality', implying that moral and social health suffer regardless of whether material conditions for the masses improve. He views the issue as a moral and social problem, not just an economic calculation." 
+        },
+        { 
+          q: "Lincoln Steffens's famous observation that the 'misgovernment of the American people is misgovernment by the American people' suggests a particularly corrosive relationship between private and public life in the Progressive Era. What did Steffens argue was the main catalyst for municipal corruption and the failure of businessmen in politics?", 
+          options: [
+            "The overwhelming influence of foreign immigrants who were easily manipulated by political machines.",
+            "The deep-seated moral weakness and commercial spirit of the American populace, which prioritized profit and gain over patriotism and principle.",
+            "The constitutional flaw of allowing popular election of Senators, making them susceptible to political machines rather than state legislatures.",
+            "The lack of competition within urban markets, allowing monopolies to dominate city councils unchecked by legal means.",
+            "The failure of the federal government to impose a graduated income tax to alleviate economic injustice at the local level."
+          ], 
+          a: 1, 
+          expl: "Steffens argued that the root of misgovernment was the commercial spirit of the American people, emphasizing profit over principle, and that this moral weakness corrupted politics because 'politics is business'." 
+        },
+        { 
+          q: "In Minor v. Happersett (1875), the Supreme Court ruled against women's suffrage by determining that citizenship (as defined by the Fourteenth Amendment) meant 'membership in a nation and nothing more.' This interpretation effectively nullified which core argument made by Susan B. Anthony regarding the basis of the right to vote?", 
+          options: [
+            "The argument that women’s superior moral character entitled them to the franchise.",
+            "The argument that the right to vote was a political right rather than a natural right.",
+            "The argument that the Declaration of Independence implied the right to vote for all property-owning citizens.",
+            "The argument that women, as 'persons' and thus 'citizens' under the 14th Amendment, already possessed the equal political right of the franchise, making state denial unconstitutional.",
+            "The argument that women's distinct interests as wives and mothers required a separate political sphere."
+          ], 
+          a: 3, 
+          expl: "Anthony's core constitutional argument was that women, being citizens under the 14th Amendment, inherently possessed all the fundamental 'privileges of citizenship,' including the right to vote, making laws denying them the franchise unconstitutional. The Court rejected this link between citizenship and suffrage." 
+        },
+        { 
+          q: "Orestes Brownson, writing on the 'Woman Question,' argued that female suffrage would destroy the family and corrupt politics. His primary defense rested on the belief that:", 
+          options: [
+            "Women and men possess fundamentally the same interests, meaning female votes would merely double the total vote count without serving any distinct purpose.",
+            "Women's virtue was derived from their domestic sphere as wives and mothers, and involving them in the 'turmoil of political life' would strip them of their dignity and special qualifications.",
+            "Women were too focused on military display and business profit, traits which are destructive to sound governance.",
+            "The lack of universal public education meant women were not yet mentally prepared to exercise sound political judgment.",
+            "Suffragists failed to recognize that true liberty required freedom from want, which was achievable only through collective labor organizing, not electoral politics."
+          ], 
+          a: 1, 
+          expl: "Brownson’s central argument was that women's 'proper sphere is home' and that political life would corrupt women, who were 'really great, noble, almost divine' in the domestic sphere. He believed politics would strip them of their worth." 
+        },
+        { 
+          q: "The Progressive Era saw widespread democratic reforms, including the Initiative, Referendum, and Recall, primarily aimed at local and state governments. The fundamental principle uniting these reforms was the belief that:", 
+          options: [
+            "Elected officials must retain unchecked discretion to react quickly to the rapid changes of industrial society.",
+            "Citizens should have mechanisms to bypass legislatures or remove officials corrupted by private power, thus making government more responsive to the people's will.",
+            "Judicial review was the ultimate means of ensuring justice, and popular participation should be minimized to avoid factionalism.",
+            "The American system needed to adopt a unitary executive model, concentrating power to achieve efficiency and comprehensive national goals.",
+            "Taxation should be uniform across all states, eliminating local financial control over public projects."
+          ], 
+          a: 1, 
+          expl: "Initiatives, referendums, and recalls were designed to increase popular accountability by granting citizens the direct power to circumvent corrupt or unresponsive legislatures and elected officials influenced by private interests." 
+        },
+        { 
+          q: "The passage of the Seventeenth Amendment, providing for the direct election of U.S. Senators, was a significant Progressive victory rooted in the belief that the Senate was 'a body selected \"by the trusts, for the trusts, and of the trusts.\"' Which constitutional check was diminished by this reform?", 
+          options: [
+            "The Senate's power to advise and consent on presidential appointments and treaties.",
+            "The system of federalism, by removing state legislatures' institutional leverage over the national government.",
+            "The principle of republicanism, by injecting raw democratic power directly into the upper chamber.",
+            "The authority of the Electoral College in selecting the President, thereby shifting power to the popular vote.",
+            "The authority of the House of Representatives to originate revenue bills."
+          ], 
+          a: 1, 
+          expl: "The original Constitution stipulated that Senators were 'chosen by the Legislature thereof', giving state legislatures direct power over the federal government. The 17th Amendment shifted this selection to popular vote, diminishing the states' institutional power in the federal structure." 
+        },
+        { 
+          q: "Which major New Deal program or policy most directly addressed the specific market weakness of 'economic instability' exacerbated by bank runs and contractions of the money supply in the early Depression?", 
+          options: [
+            "The National Recovery Administration (NRA), by establishing codes of competition to promote industrial planning and stability.",
+            "The Tennessee Valley Authority (TVA), by regional development and the creation of a public utility.",
+            "The Civilian Conservation Corps (CCC), by providing temporary direct work relief and boosting morale for young men.",
+            "The Federal Deposit Insurance Corporation (FDIC), by restoring consumer confidence and protecting individual savings deposits.",
+            "The Agricultural Adjustment Agency (AAA), by raising farm prices through restricted acreage and production limits."
+          ], 
+          a: 3, 
+          expl: "The failure of thousands of banks and the resulting panic caused the money supply to collapse, prolonging the depression. The FDIC was created to insure deposits, immediately restoring confidence in the banking system and stopping the bank runs." 
+        },
+        { 
+          q: "Following the onset of the Great Depression, Franklin D. Roosevelt's New Deal philosophy of 'bold, persistent experimentation' stood in contrast to the traditional Lockean view of limited government. This divergence reflected which primary goal of the New Deal, as articulated by Roosevelt and his supporters?", 
+          options: [
+            "To restore the pre-Civil War agrarian economy and dismantle industrial monopolies.",
+            "To redefine freedom as the absence of fear and want, requiring government action to ensure economic security (positive liberty).",
+            "To rigorously adhere to Adam Smith's belief that competitive markets alone would solve the depression through self-correction.",
+            "To immediately eliminate the government debt accumulated during World War I through balanced budgets and reduced spending.",
+            "To centralize power in the judicial branch to prevent future abuses by the legislative and executive branches."
+          ], 
+          a: 1, 
+          expl: "The New Deal rejected the idea that government's role was strictly limited (negative liberty). FDR argued that an economic 'declaration of rights' was needed, and freedom meant liberation from 'want or suffering,' reflecting a positive liberty philosophy." 
+        },
+        { 
+          q: "In their debate regarding the appropriate government response to the Great Depression, how did Herbert Hoover's perspective, emphasizing the 'Fifth Freedom' (economic freedom), differentiate from Franklin D. Roosevelt's approach?", 
+          options: [
+            "Hoover embraced Keynesian principles, advocating for deficit spending, while FDR favored strict monetary control.",
+            "Hoover prioritized negative liberty, arguing that massive bureaucratic intervention risked extinguishing traditional freedoms, while FDR embraced positive liberty and active intervention.",
+            "Hoover explicitly rejected any government intervention, viewing the crisis as a natural market correction, while FDR demanded socialist planning.",
+            "Hoover emphasized restoring purchasing power to farmers and homeowners first, while FDR prioritized bailouts for large banks and corporations.",
+            "Hoover advocated for a 'government of the people, by the people, and for the people,' whereas FDR preferred a system directed by university-trained experts."
+          ], 
+          a: 1, 
+          expl: "Hoover defined the 'Fifth Freedom' as 'economic freedom' for individuals to choose their own callings and feared that the New Deal’s expanded bureaucracy and control risked extinguishing liberty, framing his view as based on negative liberty. FDR embraced an expanded government role (positive liberty)." 
+        },
+        { 
+          q: "Economists like John Maynard Keynes advocated for increased government intervention during recessions primarily because of the phenomenon of 'sticky prices.' How does Friedrich Hayek’s critique of this type of economic management differ fundamentally from Keynes’s prescription?", 
+          options: [
+            "Hayek believed that governments should implement strict tariffs and trade restrictions, which Keynes argued would deepen depressions.",
+            "Hayek argued that government intervention, particularly efforts to control prices and production (like the NRA), often distorts markets and that no centralized authority possesses enough information to manage complex economic outcomes effectively.",
+            "Hayek supported massive public works projects (fiscal policy), but opposed the Federal Reserve’s manipulation of interest rates (monetary policy).",
+            "Keynes argued that unemployment was voluntary, while Hayek insisted it was involuntary and systemic.",
+            "Hayek championed the idea that economic security is a right, while Keynes asserted that economic growth must precede welfare guarantees."
+          ], 
+          a: 1, 
+          expl: "Keynes focused on sticky prices leading to unemployment and advocated fiscal/monetary intervention to stimulate demand. Hayek, a critic of government control, argued that no agency could possess the accurate information needed to manage such a complex system and that intervention often leads to market distortions." 
+        },
+        { 
+          q: "Martin Luther King, Jr.'s strategy of nonviolent resistance during the Civil Rights Movement depended on achieving which outcome to force legislative change?", 
+          options: [
+            "Isolating the conflict geographically in the North to demonstrate the universal nature of racial injustice.",
+            "Using mass action and disciplined nonviolence to provoke violent reactions, thereby appealing to the conscience of the nation through public outrage and media coverage.",
+            "Engaging in constitutional originalism to challenge Jim Crow laws solely on the basis of the founders' intent.",
+            "Forming an armed, centralized paramilitary organization that could challenge state power directly.",
+            "Securing a complete and immediate rejection of the Declaration of Independence and the Constitution as fraudulent documents."
+          ], 
+          a: 1, 
+          expl: "King's strategy of nonviolent resistance aimed to force confrontation without retaliating, thereby exposing the brutality of segregationist forces on national television and aligning the civil rights cause with the nation's moral conscience." 
+        },
+        { 
+          q: "Malcolm X's perspective in 'The Ballot or the Bullet' (1964) differed sharply from Martin Luther King, Jr.'s philosophy, particularly regarding the use of violence and the goal of the movement. Malcolm X argued that Black people should:", 
+          options: [
+            "Exclusively focus on judicial victories, leveraging the Supreme Court’s Brown v. Board decision to dismantle segregation gradually.",
+            "Embrace nonviolent resistance unconditionally, even when facing police brutality, as the only moral path to integration.",
+            "Abandon the concept of revolution entirely and focus solely on individual entrepreneurial success within the existing capitalist system.",
+            "Take charge of their own destiny 'by any means necessary,' including violence for self-defense, viewing the system as fundamentally broken and prioritizing black nationalism over integration.",
+            "Delay political action until economic prosperity was universally achieved among the Black community."
+          ], 
+          a: 3, 
+          expl: "Malcolm X advocated for Black Power and defined his approach as potentially violent ('ballot or the bullet') and revolutionary, seeking to destroy the existing system rather than integrate into it. He urged Black people to define their own goals and take control of their future by any means necessary." 
+        },
+        { 
+          q: "Betty Friedan's The Feminine Mystique identified 'the problem that has no name' in post-war America. This diagnosis primarily targeted which core constraint on women's lives?", 
+          options: [
+            "The government's continued refusal to pass the Nineteenth Amendment.",
+            "The failure of the market economy to provide equal wages for women performing the same labor as men.",
+            "A societal and cultural construct (the feminine mystique) that limited women's identity and potential solely to their sexual role as wives and mothers, inhibiting their growth as human beings.",
+            "The exclusion of women from Social Security and TVA work relief programs during the New Deal era.",
+            "The prevalence of political machines that relied heavily on immigrant votes to dilute the influence of middle-class women voters."
+          ], 
+          a: 2, 
+          expl: "Friedan argued that women had been confined to a domestic identity, leading them to ask, 'I want something more than my husband and my children and my home.' She argued this mystique perpetuated an evasion of growth by limiting women to their sexual role." 
+        },
+        { 
+          q: "The radical individualism championed by groups like the Yippies (Jerry Rubin) in the late 1960s, emphasizing freedom as liberation from all external authority and traditional constraints, aligns most closely with which historical concept of liberty?", 
+          options: [
+            "John Winthrop's Civil Liberty, requiring submission to moral order and God's will.",
+            "Negative Liberty, prioritizing freedom from government interference in markets.",
+            "Positive Liberty, requiring government to create conditions necessary for individual flourishing.",
+            "The Puritan understanding, viewing freedom as participation in a political community devoted to a common good.",
+            "A rejection of any external moral obligations, viewing the autonomous self as the only source of moral constraints."
+          ], 
+          a: 4, 
+          expl: "Radical liberty, as exemplified by Jerry Rubin's Yippies, celebrated liberation from all traditional authority ('Rules are made to be broken,' 'DO Whatever YOU WANT TO DO'), positioning the individual self as the sole source of moral constraints." 
+        },
+        { 
+          q: "Michael Sandel attributes contemporary populist anger and political division significantly to the 'Tyranny of Merit.' This tyranny is characterized by which belief structure and its corresponding social consequences?", 
+          options: [
+            "A belief that all outcomes are due to inherited social status, leading to a political system dominated by aristocracy and inherited wealth.",
+            "A belief that success is solely earned through individual talent and effort, leading to hubris among the winners and resentment/humiliation among the working-class losers.",
+            "A belief that only government technocrats possess the expertise necessary to manage social and economic outcomes, leading to widespread anti-intellectualism.",
+            "A belief that society should prioritize the accumulation of private power, leading to a renewed concentration of wealth similar to the Gilded Age.",
+            "A commitment to national destiny and commonality, leading to the marginalization of hyphenated Americans."
+          ], 
+          a: 1, 
+          expl: "Sandel argues the belief that success is entirely due to merit leads to 'hubris' in winners who ignore luck/grace, and 'humiliation and resentment' in losers who internalize failure as moral lacking, thus dividing society politically." 
+        },
+        { 
+          q: "Yuval Levin's concept of constitutional unity, emphasizing that unity is achieved through 'acting together' rather than 'thinking alike,' directly offers a critique of which two alternative approaches to national identity and political interaction?", 
+          options: [
+            "The Progressive belief in unitary executive action, arguing that efficiency must be sacrificed for broader consensus, and the radical individualist stance that rejects all external authority.",
+            "The notion of the 'melting pot' (which demands shared cultural identity and conformity) and the temptation of governing with narrow majorities that prioritize ideological purity over broad compromise.",
+            "Michael Walzer's call for 'thick' civic life based on moral consensus and Robert Green Ingersoll's advocacy for a completely secular government.",
+            "John D. Rockefeller's concentration of economic power and Franklin D. Roosevelt's call for bold experimentation during times of crisis.",
+            "The constitutional mechanism of separation of powers and the federal structure designed by James Madison to manage factional disagreement."
+          ], 
+          a: 1, 
+          expl: "Levin contrasts his 'acting together' model with the notion of cultural fusion ('melting pot') which demands conformity, and with modern political polarization, often driven by narrow majorities focusing on ideological purity instead of compromise." 
+        }
+    ]
+};
+
+// --- App State ---
+let currentUnit = 1;
+let currentQuestionIndex = 0;
+let score = 0;
+let answered = false;
+
+// --- DOM Elements ---
+const questionTextEl = document.getElementById('questionText');
+const optionsContainer = document.getElementById('optionsContainer');
+const feedbackContainer = document.getElementById('feedbackContainer');
+const feedbackTextEl = document.getElementById('feedbackText');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const questionCountEl = document.getElementById('questionCount');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const progressBar = document.getElementById('progressBar');
+const unitBtns = document.querySelectorAll('.unit-btn');
+
+// --- Functions ---
+
+function loadUnit(unit) {
+    currentUnit = unit;
+    currentQuestionIndex = 0;
+    score = 0;
+    
+    // Update Nav UI
+    unitBtns.forEach((btn, index) => {
+        if(index + 1 === unit) btn.classList.add('active');
+        else btn.classList.remove('active');
+    });
+
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const unitKey = `unit${currentUnit}`;
+    const questionData = quizData[unitKey][currentQuestionIndex];
+    answered = false;
+
+    // Update Text
+    questionTextEl.textContent = questionData.q;
+    questionCountEl.textContent = `Question ${currentQuestionIndex + 1} of ${quizData[unitKey].length}`;
+    scoreDisplay.textContent = `Score: ${score}`;
+
+    // Reset UI
+    optionsContainer.innerHTML = '';
+    feedbackContainer.classList.remove('show');
+    nextBtn.textContent = (currentQuestionIndex === quizData[unitKey].length - 1) ? "Finish Unit" : "Next Question";
+    
+    // Update Progress Bar
+    const progress = ((currentQuestionIndex) / quizData[unitKey].length) * 100;
+    progressBar.style.width = `${progress}%`;
+
+    // Create Options
+    questionData.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.classList.add('option-btn');
+        // Add A, B, C... labels
+        const letter = String.fromCharCode(65 + index);
+        btn.innerHTML = `<strong>${letter}.</strong> ${opt}`;
+        btn.onclick = () => checkAnswer(index, btn);
+        optionsContainer.appendChild(btn);
+    });
+
+    updateControls();
+}
+
+function checkAnswer(selectedIndex, btnElement) {
+    if (answered) return; // Prevent multiple guesses
+    answered = true;
+
+    const unitKey = `unit${currentUnit}`;
+    const questionData = quizData[unitKey][currentQuestionIndex];
+    const correctIndex = questionData.a;
+
+    // Visual Feedback on Buttons
+    const allOptions = optionsContainer.children;
+    
+    if (selectedIndex === correctIndex) {
+        btnElement.classList.add('correct');
+        score++;
+    } else {
+        btnElement.classList.add('incorrect');
+        // Highlight the correct one
+        allOptions[correctIndex].classList.add('correct');
+    }
+
+    // Disable all buttons
+    for (let btn of allOptions) {
+        btn.disabled = true;
+    }
+
+    // Show Explanation
+    feedbackTextEl.textContent = questionData.expl;
+    feedbackContainer.classList.add('show');
+    
+    scoreDisplay.textContent = `Score: ${score}`;
+}
+
+function changeQuestion(delta) {
+    const unitKey = `unit${currentUnit}`;
+    const newIndex = currentQuestionIndex + delta;
+
+    if (newIndex >= 0 && newIndex < quizData[unitKey].length) {
+        currentQuestionIndex = newIndex;
+        renderQuestion();
+    } else if (newIndex >= quizData[unitKey].length) {
+        // Show Victory Modal instead of Alert
+        showVictoryModal();
+    }
+}
+
+function updateControls() {
+    prevBtn.disabled = currentQuestionIndex === 0;
+}
+
+// --- Modal & Confetti Logic ---
+
+function showVictoryModal() {
+    const unitKey = `unit${currentUnit}`;
+    const total = quizData[unitKey].length;
+    
+    document.getElementById('modalTitle').textContent = `Unit ${currentUnit} Complete!`;
+    document.getElementById('finalScore').textContent = `${score}/${total}`;
+    
+    // Custom message based on score
+    const percentage = score / total;
+    let message = "Keep studying and try again!";
+    if (percentage === 1) message = "Perfect Score! You are a master of American Heritage.";
+    else if (percentage > 0.8) message = "Excellent work! You have a strong grasp of the material.";
+    else if (percentage > 0.6) message = "Good job! A little more review will help you master this.";
+    
+    document.getElementById('modalMessage').textContent = message;
+    
+    document.getElementById('resultModal').classList.add('active');
+    
+    // Trigger Confetti
+    if (percentage > 0.5) {
+        fireConfetti();
+    }
+}
+
+function closeModal() {
+    document.getElementById('resultModal').classList.remove('active');
+}
+
+function resetUnit() {
+    closeModal();
+    loadUnit(currentUnit);
+}
+
+function fireConfetti() {
+    const count = 150;
+    const colors = ['#c0392b', '#1a3c5e', '#f1c40f', '#27ae60', '#e67e22'];
+    const container = document.body;
+    
+    for (let i = 0; i < count; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        
+        // Random properties
+        const bg = colors[Math.floor(Math.random() * colors.length)];
+        const left = 50; // Start from center horizontally (percentage)
+        const top = 50;  // Start from center vertically
+        
+        // Random spread
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 200 + Math.random() * 300; // Spread distance
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+        
+        const rotation = Math.random() * 360;
+        
+        confetti.style.backgroundColor = bg;
+        confetti.style.left = left + '%';
+        confetti.style.top = top + '%';
+        confetti.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+        
+        // Animate
+        confetti.animate([
+            { transform: `translate(-50%, -50%) rotate(${rotation}deg)`, opacity: 1 },
+            { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) rotate(${rotation + 720}deg)`, opacity: 0 }
+        ], {
+            duration: 1000 + Math.random() * 1000,
+            easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+            fill: 'forwards'
+        });
+        
+        container.appendChild(confetti);
+        
+        // Clean up
+        setTimeout(() => {
+            confetti.remove();
+        }, 2000);
+    }
+}
+
+// --- Initialization ---
+loadUnit(1);
+
+</script>
+
+</body>
+</html>
